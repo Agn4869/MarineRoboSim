@@ -1,6 +1,8 @@
-# 三自由度教学艇
+# 三自由度教学艇的操纵响应
 
-[快速运行](../../README.md#先跑一条船) · [NumPy 船模](../../python/usv_demo.py) · [Simulink 模型](../../simulink/mrs_demo.slx) · [MATLAB 入口](../../simulink/run_demo.m)
+[MarineRoboSim](../../README.md)
+
+[复现转向](../../README.md#复现一次转向) · [NumPy 船模](../../python/usv_demo.py) · [Simulink 模型](../../simulink/mrs_demo.slx) · [MATLAB 入口](../../simulink/run_demo.m)
 
 这条教学艇只模拟纵荡、横荡和艏摇。舵、油门、倒斗和扰动的映射及动力学系数均为虚构示例，仅供学习和接口验证。实船预测需要单独辨识与验证。
 

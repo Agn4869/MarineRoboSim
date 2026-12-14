@@ -1,5 +1,7 @@
-# Local FMU files
+# 本地 FMU 文件
 
-请将有授权的 `.fmu` 文件放在此目录，并在 `config/usv.yaml` 中配置路径。
+[MarineRoboSim](../../README.md)
 
-FMU 文件不会提交到公开仓库。
+将获准使用的 FMU 放在此目录，并在 [usv.yaml](../config/usv.yaml) 设置 `fmu_path`。分享模型前请确认授权。
+
+[启动 Python 运行器](../README.md)

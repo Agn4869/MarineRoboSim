@@ -1,6 +1,8 @@
-# MarineRoboSim · Python
+# Python 运行器
 
-[usv_demo.py](usv_demo.py) 是独立的 PVS 教学艇。[快速运行](../README.md#先跑一条船) 无需 FMU。
+[MarineRoboSim](../README.md)
+
+[usv_demo.py](usv_demo.py) 是独立的 PVS 教学艇。[复现转向](../README.md#复现一次转向) 无需 FMU。
 
 下文介绍 `main.py`，它调用 FMU，通过 MQTT 收发 1234 控制命令和 4321 状态信息。
 

@@ -1,20 +1,18 @@
-# ![MarineRoboSim](cover.svg)
+<h1 align="center">MarineRoboSim</h1>
 
-[MarineRoboLab](https://agn4869.github.io/MarineRoboLab/) · **MarineRoboSim** · [MarineRoboStudio](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [MarineRoboAssets](https://agn4869.github.io/MarineRoboLab/simulation.html#assets)
+<p align="center">用 Python 或 Simulink 模拟船舶运动，也可以接入自己的 FMU。</p>
 
-[**查看仿真与通信**](https://agn4869.github.io/MarineRoboLab/simulation.html) · [读懂海况扰动](https://agn4869.github.io/MarineRoboLab/research.html#sea)
+<p align="center"><a href="docs/model/">船模说明</a>　 · 　<a href="docs/protocol/">通信协议</a>　 · 　<a href="https://agn4869.github.io/MarineRoboLab/simulation.html">航迹回放</a></p>
 
-船舶动力学仿真。可以直接跑公开的三自由度教学艇，也可以用已有的 C++ 或 Python 运行器接入自己的 FMU。
+[![教学艇的平面轨迹和艏摇角速度，阴影表示打舵、外部扰动和倒斗动作](cover.svg)](docs/model/)
 
-[跨仓库协作指南](https://github.com/Agn4869/MarineRoboLab/blob/main/docs/integration.md) 说明了模型、算法与三维展示如何分工，并列出坐标转换示例和联调检查步骤。后续更新见[算法库首页](https://github.com/Agn4869/MarineRoboLab)。
-[模型与仿真数据](data/) 预留在 `data/`，本地数据默认不提交。
+<a id="先跑一条船"></a>
 
+## 复现一次转向
 
-## 先跑一条船
+教学艇从静止开始，朝北加速。第 9 秒打舵，船向东转。右图的三段阴影依次对应打舵、施加扰动和放下倒斗。整个过程持续 60 秒，采用虚构的教学参数。
 
-两种入口使用同一组虚构参数和同一段 60 秒操纵。任选其一，无需 FMU、MQTT 或额外配置文件。
-
-**Python / NumPy**　从本仓库根目录运行。首次使用时将 Fossen 的 [Python Vehicle Simulator](https://github.com/cybergalactic/PythonVehicleSimulator) 克隆到旁边。
+**Python**　示例使用 NumPy 和 Fossen 的 Python Vehicle Simulator。在仓库根目录执行以下命令。如果相邻目录中已有 PythonVehicleSimulator，跳过第一行。
 
 ```bash
 git clone --depth 1 https://github.com/cybergalactic/PythonVehicleSimulator.git ../PythonVehicleSimulator
@@ -22,27 +20,30 @@ python -m pip install numpy matplotlib
 python python/usv_demo.py
 ```
 
-**Simulink**　在 MATLAB 中进入本仓库的 [simulink](simulink/) 目录，输入 `run_demo`。脚本打开 `mrs_demo.slx`、送入操纵信号并画图。模型已做静态检查，尚待 MATLAB 实跑验证。
+打开 `demo_output/pvs.png` 查看曲线，逐时刻的状态保存在 `demo_output/pvs.csv`。
 
-结果保存在 `demo_output/`。[查看轨迹、信号单位和两端对照方法](docs/model/README.md)。
+**Simulink**　在 MATLAB 中进入 [simulink](simulink/) 目录，执行 `run_demo`。两个版本使用相同的操纵序列。Simulink 模型已完成静态检查，尚未在 MATLAB 中验证。[对照两端输出](docs/model/)
 
-## 接入已有 FMU
+## 接入自己的 FMU
 
-[cpp/](cpp/) 支持 MQTT 与 UDP，[python/main.py](python/README.md) 支持 MQTT。参见[通信协议](docs/protocol/)。仓库不分发 FMU，教学模型的端口与旧运行器有差异，不能直接替换。
-
-[算法与数值验证](https://github.com/Agn4869/MarineRoboLab) 可以使用其内置模型独立运行。MarineRoboStudio 负责三维展示，尚未通过本项目验证端到端连接。
-
-### 检查模型接口
-
-在仓库根目录运行，将路径替换为本地导出的 FMU。
+仓库不分发 FMU。先检查模型的 FMI 版本、协同仿真支持和 18 个必需变量。
 
 ```bash
 python -m pip install -r python/requirements.txt
 python python/check_model.py path/to/ship.fmu
 ```
 
-检查工具和 Python 运行器共用同一套变量定义。工具读取模型描述，检查 FMI 2.0、Co-Simulation 支持及 18 个必需变量的名称和 Real 类型，并列出因果属性和单位。缺项时返回非零退出码。此步骤不会加载模型动态库或连接 MQTT。检查通过后仍需核对单位、坐标系、平台二进制和实际运行结果。
+检查程序只读取模型描述。运行前还需确认平台、单位和坐标系。教学艇的端口与 FMU 运行器不同，无法直接替换。
 
-## 当前状态
+| 运行器 | 通信方式 |
+| --- | --- |
+| [Python](python/) | MQTT |
+| [C++ · Windows x64](cpp/) | MQTT、UDP，支持 WGS-84 坐标转换 |
 
-C++ 版本已完成基础 FMU 调用、MQTT 通信、UDP 通信、mqtt编解码和 WGS-84 经纬度转换。
+[本地数据目录](data/) · [跨项目接口约定](https://github.com/Agn4869/MarineRoboLab/blob/main/docs/integration.md)
+
+与 MarineRoboStudio 的端到端通信尚未验证。
+
+---
+
+[控制算法](https://github.com/Agn4869/MarineRoboLab) · [三维显示](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [机器人模型](https://github.com/Agn4869/MarineRoboAssets)
