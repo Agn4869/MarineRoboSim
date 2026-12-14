@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="MarineRoboSim">
+<defs><linearGradient id="a" x2="1" y2=".3"><stop stop-color="#f7f9fc"/><stop offset="1" stop-color="#e5f1ff"/></linearGradient></defs>
+<rect width="1200" height="300" rx="34" fill="url(#a)"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-weight="700">
+<text x="61" y="155" fill="#171d2a" font-size="64" letter-spacing="-3">MarineRobo<tspan fill="#007e91">Sim</tspan></text>
+<text x="65" y="206" font-size="19" letter-spacing="4" fill="#007e91">DYNAMICS   /   SIMULATION</text></g>
+<path d="M660 176 C775 166 832 24 935 140 S1090 35 1220 95" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 178 C775 160 832 35 935 144 S1090 29 1220 100" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 180 C775 154 832 46 935 148 S1090 23 1220 105" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 182 C775 148 832 57 935 152 S1090 17 1220 110" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 184 C775 142 832 68 935 156 S1090 11 1220 115" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 186 C775 136 832 79 935 160 S1090 5 1220 120" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 188 C775 130 832 90 935 164 S1090 -1 1220 125" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 190 C775 124 832 101 935 168 S1090 -7 1220 130" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 192 C775 118 832 112 935 172 S1090 -13 1220 135" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 194 C775 112 832 123 935 176 S1090 -19 1220 140" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 196 C775 106 832 134 935 180 S1090 -25 1220 145" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 198 C775 100 832 145 935 184 S1090 -31 1220 150" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 200 C775 94 832 156 935 188 S1090 -37 1220 155" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 202 C775 88 832 167 935 192 S1090 -43 1220 160" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 204 C775 82 832 178 935 196 S1090 -49 1220 165" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 206 C775 76 832 189 935 200 S1090 -55 1220 170" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 208 C775 70 832 200 935 204 S1090 -61 1220 175" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 210 C775 64 832 211 935 208 S1090 -67 1220 180" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 212 C775 58 832 222 935 212 S1090 -73 1220 185" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 214 C775 52 832 233 935 216 S1090 -79 1220 190" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 216 C775 46 832 244 935 220 S1090 -85 1220 195" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 218 C775 40 832 255 935 224 S1090 -91 1220 200" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 220 C775 34 832 266 935 228 S1090 -97 1220 205" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 222 C775 28 832 277 935 232 S1090 -103 1220 210" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 224 C775 22 832 288 935 236 S1090 -109 1220 215" stroke="#0071e3" stroke-width="2" opacity="0.48" fill="none"/>
+<path d="M660 226 C775 16 832 299 935 240 S1090 -115 1220 220" stroke="#007e91" stroke-width="2" opacity="0.48" fill="none"/>
+</svg>

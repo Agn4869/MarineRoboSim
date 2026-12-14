@@ -1,6 +1,8 @@
-# MarineRoboSim
+# ![MarineRoboSim](cover.svg)
 
 [MarineRoboLab](https://agn4869.github.io/MarineRoboLab/) · **MarineRoboSim** · [MarineRoboStudio](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [MarineRoboAssets](https://agn4869.github.io/MarineRoboLab/simulation.html#assets)
+
+[**查看仿真与通信**](https://agn4869.github.io/MarineRoboLab/simulation.html) · [读懂海况扰动](https://agn4869.github.io/MarineRoboLab/research.html#sea)
 
 船舶动力学仿真。可以直接跑公开的三自由度教学艇，也可以用已有的 C++ 或 Python 运行器接入自己的 FMU。
 
