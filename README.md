@@ -2,6 +2,8 @@
 
 船舶 FMU 仿真项目，提供 C++ 和 Python 两套相互独立的实现。
 
+[跨仓库协作指南（本次接口版本）](https://github.com/Agn4869/marine-robotics-framework/blob/2ea610b652eefbeefc3aaacbb3c266968e8c5cf2/docs/integration.md) 说明了模型、算法与三维展示如何分工，并列出坐标转换示例和联调检查步骤。后续更新见[算法库首页](https://github.com/Agn4869/marine-robotics-framework)。
+
 ## 目录
 
 - `cpp/`：C++ 仿真程序，支持 MQTT 和 UDP；
