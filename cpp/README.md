@@ -1,4 +1,4 @@
-# USV FMU Simulator
+# MarineRoboSim
 
 Windows x64 C++ 船舶仿真服务。它加载 FMI 2.0 Co-Simulation `usv.fmu`，以 0.2 秒固定步长运行，并支持 MQTT 控制和状态发布。
 

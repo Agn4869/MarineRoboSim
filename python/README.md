@@ -1,4 +1,4 @@
-# USV FMU Simulator · Python
+# MarineRoboSim · Python
 
 Python 实现：调用 FMU，并通过 MQTT 收发 1234 控制命令和 4321 状态信息。
 

@@ -1,8 +1,10 @@
-# USV FMU Simulator
+# MarineRoboSim
+
+[MarineRoboLab](https://agn4869.github.io/MarineRoboLab/) · **MarineRoboSim** · [MarineRoboStudio](https://agn4869.github.io/MarineRoboLab/simulation.html#display) · [MarineRoboAssets](https://agn4869.github.io/MarineRoboLab/simulation.html#assets)
 
 船舶 FMU 仿真项目，提供 C++ 和 Python 两套相互独立的实现。
 
-[跨仓库协作指南（本次接口版本）](https://github.com/Agn4869/marine-robotics-framework/blob/2ea610b652eefbeefc3aaacbb3c266968e8c5cf2/docs/integration.md) 说明了模型、算法与三维展示如何分工，并列出坐标转换示例和联调检查步骤。后续更新见[算法库首页](https://github.com/Agn4869/marine-robotics-framework)。
+[跨仓库协作指南](https://github.com/Agn4869/MarineRoboLab/blob/main/docs/integration.md) 说明了模型、算法与三维展示如何分工，并列出坐标转换示例和联调检查步骤。后续更新见[算法库首页](https://github.com/Agn4869/MarineRoboLab)。
 
 ## 目录
 
@@ -14,7 +16,7 @@
 ## FMU 文件
 
 本仓库负责船舶模型接入、状态输出与独立验证。当前未随仓库分发 .slx 或 .fmu 文件。
-[算法与数值验证](https://github.com/Agn4869/marine-robotics-framework) 可以使用其内置模型独立运行。AgnSim 负责三维展示，尚未通过本项目验证端到端连接。
+[算法与数值验证](https://github.com/Agn4869/MarineRoboLab) 可以使用其内置模型独立运行。MarineRoboStudio 负责三维展示，尚未通过本项目验证端到端连接。
 
 ### 检查模型接口
 
