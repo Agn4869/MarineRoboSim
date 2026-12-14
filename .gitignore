@@ -24,3 +24,10 @@ python/.venv/
 python/venv/
 python/__pycache__/
 *.pyc
+
+# Generated examples. Only the reviewed teaching model may be versioned.
+/demo_output/
+slprj/
+*.slxc
+*.slx.*
+!/simulink/mrs_demo.slx
