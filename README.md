@@ -5,6 +5,8 @@
 船舶动力学仿真。可以直接跑公开的三自由度教学艇，也可以用已有的 C++ 或 Python 运行器接入自己的 FMU。
 
 [跨仓库协作指南](https://github.com/Agn4869/MarineRoboLab/blob/main/docs/integration.md) 说明了模型、算法与三维展示如何分工，并列出坐标转换示例和联调检查步骤。后续更新见[算法库首页](https://github.com/Agn4869/MarineRoboLab)。
+[模型与仿真数据](data/) 预留在 `data/`，本地数据默认不提交。
+
 
 ## 先跑一条船
 

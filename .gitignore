@@ -31,3 +31,7 @@ slprj/
 *.slxc
 *.slx.*
 !/simulink/mrs_demo.slx
+
+# Keep local model data out of ordinary commits.
+/data/*
+!/data/README.md
