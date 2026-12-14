@@ -35,26 +35,35 @@ class UsvFmuRunner:
         "Beta_Deg_",
     )
 
-    def __init__(self, fmu_path: Path) -> None:
-        self.fmu_path = fmu_path.resolve()
-        if not self.fmu_path.is_file():
-            raise FileNotFoundError(f"FMU not found: {self.fmu_path}")
+    @classmethod
+    def inspect_model(cls, fmu_path: Path):
+        """Read and validate metadata without instantiating the native slave."""
+        fmu_path = fmu_path.resolve()
+        if not fmu_path.is_file():
+            raise FileNotFoundError(f"FMU not found: {fmu_path}")
 
-        self.model_description = read_model_description(str(self.fmu_path), validate=True)
-        if self.model_description.fmiVersion != "2.0":
-            raise RuntimeError(f"Expected FMI 2.0, got {self.model_description.fmiVersion}")
-        if self.model_description.coSimulation is None:
+        description = read_model_description(str(fmu_path), validate=True)
+        if description.fmiVersion != "2.0":
+            raise RuntimeError(f"Expected FMI 2.0, got {description.fmiVersion}")
+        if description.coSimulation is None:
             raise RuntimeError("The FMU does not support Co-Simulation")
 
-        variables = {variable.name: variable for variable in self.model_description.modelVariables}
-        required = self.CONTROL_NAMES + self.INITIAL_NAMES + self.OUTPUT_NAMES
+        variables = {variable.name: variable for variable in description.modelVariables}
+        required = cls.CONTROL_NAMES + cls.INITIAL_NAMES + cls.OUTPUT_NAMES
         missing = [name for name in required if name not in variables]
         if missing:
             raise RuntimeError(f"FMU variables missing: {', '.join(missing)}")
 
-        self._value_references = {
+        non_real = [name for name in required if variables[name].type != "Real"]
+        if non_real:
+            raise RuntimeError(f"Expected Real variables: {', '.join(non_real)}")
+        return description, {
             name: variables[name].valueReference for name in required
         }
+
+    def __init__(self, fmu_path: Path) -> None:
+        self.fmu_path = fmu_path.resolve()
+        self.model_description, self._value_references = self.inspect_model(self.fmu_path)
         self._unzip_dir = Path(extract(str(self.fmu_path)))
         self._fmu = FMU2Slave(
             guid=self.model_description.guid,
