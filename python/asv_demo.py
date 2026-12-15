@@ -1,4 +1,4 @@
-"""Run a trusted local ASV adapter or inspect an existing offline trajectory."""
+"""Run the built-in ASV course or replay a local trajectory."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -23,16 +23,41 @@ def read_track(path):
     return rows
 
 
-def render(rows):
+def simulate(mini=False, lab=None):
+    from asv.simulation import ASVSimulation, SimulationConfig
+
+    config = SimulationConfig(duration_s=260.)
+    if mini:
+        config = SimulationConfig(duration_s=60., model_type="mini", sim_profile="engineering",
+                                  initial_u_mps=0., current_speed_mps=0., current_direction_deg=0.)
+    config.mqtt.dry_run = True
+    OUTPUT.mkdir(exist_ok=True)
+    log = OUTPUT / ("mini.jsonl" if mini else "surface.jsonl")
+    history = ASVSimulation(config).run(history_path=log)
+    if lab:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("check_mini.py")),
+                        str(lab), str(log)], check=True)
+    rows = np.array([[sample["sim_time_s"],
+                      *(sample["state"][k] for k in ("x", "y", "u", "v", "r")),
+                      sample["control"]["rudder_rad"]] for sample in history])
+    if not np.isfinite(rows).all():
+        raise ValueError("Simulation produced non-finite states")
+    print(f'{rows[-1, 0]:.1f} s, finished={history[-1]["finished"]}, history={log}')
+    return rows, [config.start, *config.waypoints]
+
+
+def render(rows, route=None):
     from matplotlib.figure import Figure
 
     t, x, y, u, v, rate, rudder = rows.T
     fig = Figure(figsize=(10, 4), layout="constrained")
     grid = fig.add_gridspec(2, 2)
     track = fig.add_subplot(grid[:, 0])
+    if route:
+        track.plot(*zip(*route), "--o", markersize=3, color="#94a3b8", label="Route")
     track.plot(x, y, color="#006cc4")
     track.scatter(x[0], y[0], color="#129b82", label="Start", zorder=3)
-    track.scatter(x[-1], y[-1], color="#e28615", label="Finish", zorder=3)
+    track.scatter(x[-1], y[-1], color="#e28615", label="Last sample", zorder=3)
     track.set(xlabel="Local x (m)", ylabel="Local y (m)", aspect="equal")
     speed = fig.add_subplot(grid[0, 1])
     speed.plot(t, u, label="Surge")
@@ -53,16 +78,18 @@ def render(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--mini", action="store_true", help="60 s engineering MiniASV demo")
     inputs.add_argument("--source", type=Path, help="Trusted directory with examples/export_asv.py")
     inputs.add_argument("--csv", type=Path)
     parser.add_argument("--lab", type=Path, help="Optional local MarineRoboLab for adapter checks")
     args = parser.parse_args()
+    route = None
     if args.csv:
         if args.lab:
-            parser.error("--lab requires --source")
+            parser.error("--lab requires --mini or --source")
         rows = read_track(args.csv)
-    else:
+    elif args.source:
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "track.csv"
             cmd = [sys.executable, "examples/export_asv.py", str(output)]
@@ -70,7 +97,11 @@ def main():
                 cmd.extend(["--lab", str(args.lab.resolve())])
             subprocess.run(cmd, cwd=args.source, check=True)
             rows = read_track(output)
-    render(rows)
+    else:
+        if args.lab and not args.mini:
+            parser.error("--lab requires --mini or --source")
+        rows, route = simulate(args.mini, args.lab)
+    render(rows, route)
     print(len(rows), "samples written to", OUTPUT)
 
 

@@ -35,3 +35,8 @@ slprj/
 # Keep local model data out of ordinary commits.
 /data/*
 !/data/README.md
+
+# Local ASV telemetry and diagnostic reports
+*.jsonl
+/python/diagnostics/
+/diagnostics/

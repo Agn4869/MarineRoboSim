@@ -24,17 +24,18 @@ python python/usv_demo.py
 
 **Simulink**　在 MATLAB 中进入 [simulink](simulink/) 目录，执行 `run_demo`。两个版本使用相同的操纵序列。Simulink 模型已完成静态检查，尚未在 MATLAB 中验证。[对照两端输出](docs/model/)
 
-## 回放无人艇路径跟踪
+<a id="回放无人艇路径跟踪"></a>
+## 跟踪一条六航点路线
 
-装好 NumPy 和 Matplotlib 后，可用 [asv_demo.py](python/asv_demo.py) 查看本地航迹、纵横向速度、艏摇角速度和舵角。
+安装 NumPy 和 Matplotlib 后，在仓库根目录运行。这个案例可独立离线使用，无需 FMU、MATLAB 或外部模型仓库。
 
 ```bash
-python python/asv_demo.py --csv path/to/track.csv
+python python/asv_demo.py
 ```
 
-CSV 首行须为 `time_s,x_m,y_m,surge_m_s,sway_m_s,yaw_rate_rad_s,rudder_rad`。保留输入的局部坐标，时间严格递增。每次运行覆盖本地 `demo_output/asv.png` 和 `demo_output/asv.csv`。
+打开 `demo_output/asv.png` 比较规划航线和实际航迹。默认示例在海流和罗盘误差下运行，173.9 秒时满足末段切换条件，距终点仍有 3.95 米。加入 `--mini` 可切换到 60 秒转速控制示例。
 
-已有可信的仿真工程时，可用 `--source ../my-asv` 替代 `--csv`。程序会在该目录执行 `python examples/export_asv.py <临时 CSV 路径>`，可追加 `--lab ../MarineRoboLab` 让适配器在导出前校验动力学。适配器及其依赖由外部工程提供。
+[调整航点与扰动](python/asv/) · [查看控制与通信接口](python/asv/#io) · [回放自己的 CSV](python/asv/#csv)
 
 ## 接入自己的 FMU
 
